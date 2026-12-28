@@ -5,11 +5,8 @@ export default async function handler(req, res) {
 
   if (req.method === 'OPTIONS') return res.status(204).end();
 
-  const url = process.env.SUPABASE_URL || 'https://yqndquwmjwblbeeeecbh.supabase.co';
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY &&
-    !process.env.SUPABASE_SERVICE_ROLE_KEY.startsWith('sb_secret_qk_jy')
-      ? process.env.SUPABASE_SERVICE_ROLE_KEY
-      : 'sb_publishable_sGji7THU1QOmIulMn_n6sQ_mcNpOOO1';
+  const url = 'https://yqndquwmjwblbeeeecbh.supabase.co';
+  const key = 'sb_publishable_sGji7THU1QOmIulMn_n6sQ_mcNpOOO1';
 
   const endpoint = `${url}/rest/v1/padel_state`;
   const headers = {
