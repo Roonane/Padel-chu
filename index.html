@@ -53,8 +53,8 @@ h1 { font-size:clamp(58px,12vw,84px); font-weight:780; letter-spacing:-.08em; li
 const MIN_JOUEURS=8,MAX_JOUEURS=40,TAILLE_GROUPE=4,HEURE_CLOTURE=16;
 const jours=[1,2,4,5],stockage="padelDemoDataV1";
 let inscriptions={},selection=null,nombreMois=3;
-async function chargerInscriptions(){try{const response=await fetch('/api/inscriptions',{cache:'no-store'});if(!response.ok)throw new Error('Sauvegarde indisponible');inscriptions=await response.json();afficherCalendrier()}catch(error){console.error(error)}}
-async function sauvegarder(){const response=await fetch('/api/inscriptions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({inscriptions})});if(!response.ok)throw new Error('Sauvegarde impossible');}
+async function chargerInscriptions(){const url='https://yqndquwmjwblbeeeecbh.supabase.co/rest/v1/padel_state?id=eq.main&select=inscriptions';const headers={apikey:'sb_publishable_sGji7THU1QOmIulMn_n6sQ_mcNpOOO1',Authorization:'Bearer sb_publishable_sGji7THU1QOmIulMn_n6sQ_mcNpOOO1'};try{const response=await fetch(url,{headers,cache:'no-store'});if(!response.ok)throw new Error('Lecture impossible');const rows=await response.json();inscriptions=rows[0]?.inscriptions||{};afficherCalendrier()}catch(error){console.error(error)}}
+async function sauvegarder(){const url='https://yqndquwmjwblbeeeecbh.supabase.co/rest/v1/padel_state';const headers={apikey:'sb_publishable_sGji7THU1QOmIulMn_n6sQ_mcNpOOO1',Authorization:'Bearer sb_publishable_sGji7THU1QOmIulMn_n6sQ_mcNpOOO1','Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'};const response=await fetch(url,{method:'POST',headers,body:JSON.stringify([{id:'main',inscriptions}])});if(!response.ok)throw new Error('Sauvegarde impossible');}
 function dateParis(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
 function dateKey(date){return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0")}
 function parseDate(date){const[y,m,d]=date.split("-").map(Number);return new Date(y,m-1,d,12)}
