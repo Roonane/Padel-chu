@@ -4,33 +4,45 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Initiation Padel — Padel Shot</title>
-  <meta name="description" content="Rejoignez les sessions d’initiation Padel Shot à La Ville aux Dames.">
+  <meta name="description" content="Initiation Padel gratuite avec Padel Shot à La Ville aux Dames.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{--ink:#17221d;--paper:#f5f7ef;--lime:#d9f86a;--cream:#e9eddf;--muted:#687268}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
-    a{color:inherit;text-decoration:none}.shell{max-width:1180px;margin:auto;padding:0 28px}
-    header{height:82px;display:flex;align-items:center;background:rgba(245,247,239,.92);border-bottom:1px solid rgba(23,34,29,.08);position:relative;z-index:5}
-    nav{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.04em}.brand-mark{width:38px;height:38px;border:2px solid var(--ink);border-radius:50%;position:relative}.brand-mark:before,.brand-mark:after{content:"";position:absolute;top:-5px;width:2px;height:46px;background:var(--ink);transform:rotate(38deg)}.brand-mark:before{left:11px}.brand-mark:after{right:11px}
-    .nav-cta{border:1px solid rgba(23,34,29,.18);border-radius:999px;padding:12px 16px;font-size:14px;font-weight:700}.nav-cta span{display:inline-grid;place-items:center;width:24px;height:24px;margin-left:8px;border-radius:50%;background:var(--lime)}
-    .hero{min-height:610px;display:grid;grid-template-columns:58% 42%;overflow:hidden}.hero-copy{display:flex;align-items:center}.hero-copy-inner{max-width:650px;padding:74px 34px 74px 0}.eyebrow{display:flex;align-items:center;gap:10px;text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:.14em}.eyebrow:before{content:"";width:32px;height:2px;background:#83a928}
-    h1{font-size:clamp(58px,7.5vw,100px);line-height:.92;letter-spacing:-.075em;margin:22px 0 28px}h1 em{display:block;font-family:Georgia,serif;font-weight:400;color:#719128}
-    .lead{max-width:540px;color:var(--muted);font-size:18px;line-height:1.65}.actions{display:flex;align-items:center;gap:24px;margin-top:34px}.primary{display:inline-flex;align-items:center;gap:22px;background:var(--lime);padding:12px 12px 12px 22px;border-radius:999px;font-weight:800}.primary span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:white}.secondary{font-weight:700;border-bottom:1px solid var(--ink);padding-bottom:5px}
-    .hero-art{background:#1b392b;position:relative;min-height:610px}.hero-art:before{content:"";position:absolute;inset:-80px -130px -80px 80px;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 55px rgba(255,255,255,.025),0 0 0 110px rgba(255,255,255,.018)}
-    .court{position:absolute;width:70%;height:64%;left:14%;top:18%;border:2px solid rgba(229,240,214,.75);background:linear-gradient(135deg,#315f49,#204633);transform:perspective(900px) rotateY(-8deg);box-shadow:24px 24px 0 rgba(5,18,12,.15)}.court:before,.court:after{content:"";position:absolute;background:rgba(229,240,214,.75)}.court:before{width:2px;height:100%;left:50%}.court:after{height:2px;width:100%;top:50%}.court-net{position:absolute;left:7%;right:7%;top:7%;bottom:7%;border:2px solid rgba(229,240,214,.55)}
-    .club-pill{position:absolute;right:18px;bottom:70px;background:white;border-radius:999px;padding:12px 16px;font-size:13px;font-weight:800;box-shadow:0 16px 40px rgba(0,0,0,.16)}.club-pill i{display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:#7fab26}
-    .details{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(23,34,29,.1);background:#fbfcf7}.detail{padding:38px 28px;border-right:1px solid rgba(23,34,29,.1)}.detail:last-child{border-right:0}.detail small{display:block;color:#7b866f;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:.14em}.detail strong{display:block;margin-top:7px;font-family:Georgia,serif;font-size:26px}
-    .cta{margin:90px auto;text-align:center}.cta h2{font-family:Georgia,serif;font-size:clamp(42px,6vw,68px);line-height:1.03;margin:12px 0 30px}.cta h2 span{color:#719128}
-    footer{background:var(--ink);color:white;padding:36px 0}.footer-inner{display:flex;justify-content:space-between;align-items:center}.footer-inner p{color:rgba(255,255,255,.65);margin:0}.footer-brand .brand-mark{border-color:white}.footer-brand .brand-mark:before,.footer-brand .brand-mark:after{background:white}
-    @media(max-width:800px){header{height:72px}.nav-cta{padding:9px 12px}.hero{grid-template-columns:1fr}.hero-copy-inner{padding:60px 0}.hero-art{min-height:390px}.details{grid-template-columns:1fr}.detail{border-right:0;border-bottom:1px solid rgba(23,34,29,.1)}.detail:last-child{border-bottom:0}.footer-inner{gap:18px;align-items:flex-start;flex-direction:column}.actions{align-items:flex-start;flex-direction:column}.hero-copy-inner{max-width:none}}
+    :root{--lime:#9cff00;--blue:#173fbe;--deep:#07174d}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;overflow-x:hidden}body{font-family:Oswald,Arial,sans-serif;background:var(--deep);color:white}
+    .stage{min-height:100svh;display:grid;place-items:center;padding:18px;overflow:hidden;background:radial-gradient(circle at 50% 20%,#234fc0 0,#102b79 42%,#07164c 100%)}
+    .poster{width:min(680px,calc(100vw - 28px));aspect-ratio:695/1011;position:relative;overflow:hidden;border:2px solid rgba(255,255,255,.78);border-radius:clamp(22px,4vw,42px);background:url('/Elements/PNG/Fichier 7-1.png') center/cover no-repeat,#1643de;box-shadow:0 28px 80px rgba(0,0,0,.42);opacity:0;transform:translateY(22px) scale(.94);animation:posterIn .9s cubic-bezier(.2,.75,.25,1) forwards}
+    .poster:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,transparent 25%,rgba(255,255,255,.16) 43%,transparent 60%);transform:translateX(-130%);animation:shine 5.2s ease-in-out 1.1s infinite}
+    .poster:after{content:"";position:absolute;left:-8%;right:-8%;bottom:-7%;height:36%;background:linear-gradient(150deg,transparent 52%,rgba(8,40,139,.85) 52.5%,rgba(20,83,195,.42) 67%,transparent 67.5%),linear-gradient(32deg,transparent 54%,rgba(255,255,255,.1) 54.5%,transparent 55.5%);pointer-events:none}
+    .title{position:absolute;z-index:5;left:20%;top:7.5%;width:63%;opacity:0;transform:translateY(-18px) scale(.94);animation:elementIn .7s ease-out .35s forwards}
+    .time{position:absolute;z-index:6;right:9%;top:17.5%;width:19%;opacity:0;transform:rotate(-7deg) scale(.7);animation:elementIn .55s cubic-bezier(.2,.9,.3,1.4) .75s forwards}
+    .photo{position:absolute;z-index:3;left:-2%;bottom:18.8%;width:104%;height:48%;object-fit:contain;object-position:center bottom;opacity:0;transform:translateY(55px) scale(.96);animation:photoIn 1s cubic-bezier(.2,.75,.25,1) .62s forwards}
+    .level{position:absolute;z-index:6;left:0;right:0;top:62%;text-align:center;color:var(--lime);font-family:"Lobster Two",Georgia,serif;font-size:clamp(24px,5vw,43px);text-shadow:0 3px 12px rgba(7,23,77,.5);opacity:0;animation:elementIn .6s ease-out 1.15s forwards}
+    .address{position:absolute;z-index:6;left:15%;bottom:12.8%;width:70%;opacity:0;transform:translateY(12px);animation:elementIn .55s ease-out 1.35s forwards}
+    .join{position:absolute;z-index:8;left:31.8%;bottom:6.7%;width:43.5%;filter:drop-shadow(0 10px 18px rgba(4,20,80,.24));opacity:0;transform:scale(.82);animation:elementIn .65s cubic-bezier(.2,.9,.3,1.4) 1.55s forwards}
+    .join a{display:block}.join img{display:block;width:100%}.join:hover{filter:drop-shadow(0 14px 22px rgba(11,30,100,.38));transform:scale(1.04)!important}
+    .logo{position:absolute;z-index:6;left:38.5%;bottom:1.4%;width:23%;opacity:0;transform:translateY(12px);animation:elementIn .55s ease-out 1.75s forwards}
+    .ball{position:absolute;z-index:7;width:7.5%;aspect-ratio:1;border:4px solid var(--lime);border-radius:50%;left:-3%;top:25%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);opacity:0;animation:ballEnter 1s cubic-bezier(.2,.8,.2,1) 1.4s forwards,ballFloat 3s ease-in-out 2.4s infinite}
+    .ball:before,.ball:after{content:"";position:absolute;width:150%;height:38%;border:2px solid var(--lime);border-radius:50%;left:-25%;top:31%;transform:rotate(28deg)}.ball:after{transform:rotate(-28deg)}
+    .ball-right{left:auto;right:-2.5%;top:71%;width:6.5%;animation-delay:1.65s,2.8s}
+    @keyframes posterIn{to{opacity:1;transform:translateY(0) scale(1)}}@keyframes elementIn{to{opacity:1;transform:translateY(0) scale(1) rotate(0)}}@keyframes photoIn{to{opacity:1;transform:translateY(0) scale(1)}}@keyframes shine{0%,18%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}@keyframes ballEnter{to{opacity:.95}}@keyframes ballFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(10deg)}}
+    @media(max-width:520px){.stage{padding:7px}.poster{width:min(100vw - 14px,680px);border-radius:20px}.level{font-size:clamp(20px,7vw,34px)}.join{bottom:6.5%;width:44%}.ball{border-width:3px}}
+    @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
   </style>
 </head>
 <body>
-  <header><div class="shell" style="width:100%"><nav><a class="brand" href="/"><span class="brand-mark"></span><span>PADEL SHOT</span></a><a class="nav-cta" href="/inscription">S’inscrire <span>→</span></a></nav></div></header>
-  <main>
-    <section class="hero"><div class="shell hero-copy" style="max-width:none;width:100%;display:grid;grid-template-columns:minmax(0,58%) minmax(0,42%)"><div class="hero-copy-inner"><p class="eyebrow">Initiation Padel</p><h1>Padel.<em>Entraînez-vous.</em></h1><p class="lead">Découvrez les sessions du matin organisées par Padel Shot à La Ville aux Dames. Inscrivez-vous, rejoignez votre groupe et passez un bon moment sur le terrain.</p><div class="actions"><a class="primary" href="/inscription">Choisir une date <span>→</span></a><a class="secondary" href="#programme">Voir le programme</a></div></div></div><div class="hero-art"><div class="court"><div class="court-net"></div></div><div class="club-pill"><i></i> Padel Shot</div></div></section>
-    <section class="details" id="programme"><article class="detail"><small>Horaires</small><strong>10h – 11h30</strong></article><article class="detail"><small>Fréquence</small><strong>4 jours par semaine</strong></article><article class="detail"><small>Partie complète</small><strong>8 joueurs minimum</strong></article></section>
-    <section class="cta shell"><p class="eyebrow" style="justify-content:center">La prochaine session vous attend</p><h2>Prêt à entrer<br><span>sur le terrain ?</span></h2><a class="primary" href="/inscription">Voir les inscriptions <span>→</span></a></section>
+  <main class="stage" aria-label="Initiation Padel Padel Shot">
+    <section class="poster">
+      <img class="title" src="/Elements/SVG/Fichier 1.svg" alt="Initiation Padel">
+      <img class="time" src="/Elements/SVG/Fichier 2.svg" alt="1 heure 30">
+      <img class="photo" src="/Elements/PNG/Fichier 3-2.png" alt="Joueurs de padel">
+      <div class="level">Aucun niveau requis</div>
+      <img class="address" src="/Elements/SVG/Fichier 4.svg" alt="5 rue Champmesle, 37770 La Ville-aux-Dames">
+      <div class="join"><a href="/inscription" aria-label="Rejoindre une session"><img src="/Elements/SVG/Fichier 6.svg" alt="Rejoignez-nous"></a></div>
+      <img class="logo" src="/Elements/SVG/Fichier 5.svg" alt="Padel Shot">
+      <span class="ball" aria-hidden="true"></span><span class="ball ball-right" aria-hidden="true"></span>
+    </section>
   </main>
-  <footer><div class="shell footer-inner"><a class="brand footer-brand" href="/"><span class="brand-mark"></span><span>PADEL SHOT</span></a><p>La Ville aux Dames</p></footer>
 </body>
 </html>
