@@ -60,3 +60,7 @@ Pour remplacer le numéro test :
 3. Redéployer.
 
 Sans serveur SMS professionnel, cette solution reste dépendante du raccourci iPhone exécuté régulièrement.
+
+## Anti-doublon
+
+Une date n’est envoyée qu’une seule fois : dès que son nombre de joueurs atteint 8, l’endpoint mémorise la date dans les données Supabase sous `__sentNotifications`. Les vérifications suivantes ne renverront plus cette alerte pour la même date.

@@ -22,38 +22,49 @@ export default async function handler(req, res) {
 
     const rows = await response.json();
     const inscriptions = rows[0]?.inscriptions || {};
+    const sent = inscriptions.__sentNotifications || {};
     const alerts = [];
 
     for (const [date, players] of Object.entries(inscriptions)) {
-      const count = Array.isArray(players) ? players.length : 0;
-      if (count < 8) continue;
+      if (date === '__sentNotifications' || !Array.isArray(players)) continue;
 
-      const thresholds = [];
-      for (let threshold = 8; threshold <= 40; threshold += 4) {
-        if (count >= threshold) thresholds.push(threshold);
-      }
+      const count = players.length;
+      if (count < 8 || sent[date]) continue;
 
       const parsed = date.split('-').map(Number);
       const sessionDate = new Date(parsed[0], parsed[1] - 1, parsed[2]);
       const dateLabel = sessionDate.toLocaleDateString('fr-FR', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
       });
 
+      sent[date] = true;
       alerts.push({
         date,
         dateLabel,
+        threshold: 8,
         playersCount: count,
-        reachedThresholds: thresholds,
-        message: `Padel Shot — ${dateLabel} : ${count} joueur(s) inscrit(s). Prochaine session à 10h–11h30.`,
-        adminPhone,
-        smsLink: `sms://${adminPhone}&body=${encodeURIComponent(`Padel Shot — ${dateLabel} : ${count} joueur(s) inscrit(s).`)}`
+        message: `Padel Shot — ${dateLabel} : 8 joueurs atteints avec ${count} joueur(s) inscrit(s).`,
+        adminPhone
       });
     }
 
-    alerts.sort((a, b) => a.date.localeCompare(b.date));
+    inscriptions.__sentNotifications = sent;
+
+    const save = await fetch(`${supabaseUrl}/rest/v1/padel_state?id=eq.main`, {
+      method: 'PATCH',
+      headers: {
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal'
+      },
+      body: JSON.stringify({ inscriptions })
+    });
+
+    if (!save.ok) {
+      const detail = await save.text();
+      return res.status(save.status).json({ error: 'Impossible de mémoriser les notifications', detail });
+    }
 
     return res.status(200).json({
       checkedAt: new Date().toISOString(),
