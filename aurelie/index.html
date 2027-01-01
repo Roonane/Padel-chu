@@ -65,7 +65,16 @@ function render(){
 }
 
 async function toggle(date){
-  if(confirmed.includes(date)){confirmed=confirmed.filter(v=>v!==date)}else{confirmed=[...confirmed,date].sort()}
+  if(confirmed.includes(date)){
+    confirmed=confirmed.filter(v=>v!==date);
+  }else{
+    confirmed=[...confirmed,date].sort();
+    const registered=inscriptions[date];
+    if(Array.isArray(registered)&&registered.length>0){
+      const validPlayerCount=Math.floor(registered.length/4)*4;
+      inscriptions[date]=registered.slice(0,validPlayerCount);
+    }
+  }
   inscriptions.__confirmedDates=confirmed;
   statusEl.textContent='Sauvegarde…';statusEl.className='status';
   const response=await fetch(`${supabaseUrl}/rest/v1/padel_state?id=eq.main`,{method:'PATCH',headers:{apikey:supabaseKey,Authorization:`Bearer ${supabaseKey}`,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({inscriptions})});
