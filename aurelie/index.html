@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Back-office — Padel Shot</title>
+  <meta name="theme-color" content="#122c7a">
+  <style>
+    :root{--lime:#9cff00;--blue:#1643de;--navy:#122c7a;--paper:#f5f7ef;--ink:#17221d}
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--paper);color:var(--ink)}
+    header{background:var(--navy);color:#fff;padding:34px 24px}.header-inner{max-width:980px;margin:auto}.header-inner a{color:var(--lime);text-decoration:none;font-size:14px}.header-inner h1{margin:14px 0 4px;font-size:38px;letter-spacing:-.04em}.header-inner p{margin:0;color:rgba(255,255,255,.78)}
+    main{max-width:980px;margin:auto;padding:30px 20px 70px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.toolbar h2{margin:0;font-size:24px}.status{font-size:13px;color:#687268}.status.saved{color:#315b31}
+    .months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.month{background:#fff;border:1px solid #dde4dc;border-radius:20px;padding:18px}.month h3{text-transform:capitalize;margin:0 0 14px;font-size:21px}.dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .date-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #e4e8e1;border-radius:12px;padding:10px 10px 10px 12px}.date-row.confirmed{background:#edf2ff;border-color:rgba(22,67,222,.22)}.date-text{font-size:14px;font-weight:700}.date-count{display:block;font-size:11px;color:#748078;margin-top:2px}.toggle{border:0;border-radius:999px;padding:8px 10px;background:#eef1ed;color:#4d5a50;font-size:12px;font-weight:800}.date-row.confirmed .toggle{background:var(--blue);color:#fff}
+    @media(max-width:720px){.months{grid-template-columns:1fr}.dates{grid-template-columns:1fr}.toolbar{align-items:flex-start;flex-direction:column}.header-inner h1{font-size:32px}}
+  </style>
+</head>
+<body>
+<header><div class="header-inner"><a href="/">← Retour au site</a><h1>Réservations Padel Shot</h1><p>Marquer les dates dont la réservation est bien confirmée.</p></div></header>
+<main>
+  <div class="toolbar"><h2>Dates des prochaines semaines</h2><span class="status" id="status">Chargement…</span></div>
+  <div class="months" id="months"></div>
+</main>
+<script>
+const supabaseUrl='https://yqndquwmjwblbeeeecbh.supabase.co';
+const supabaseKey='sb_publishable_sGji7THU1QOmIulMn_n6sQ_mcNpOOO1';
+const days=[1,2,4,5];
+let inscriptions={},confirmed=[];
+const statusEl=document.getElementById('status');
+
+function dateKey(date){return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0')}
+function parseDate(value){const[y,m,d]=value.split('-').map(Number);return new Date(y,m-1,d,12)}
+
+async function load(){
+  statusEl.textContent='Chargement…';statusEl.className='status';
+  const response=await fetch(`${supabaseUrl}/rest/v1/padel_state?id=eq.main&select=inscriptions`,{headers:{apikey:supabaseKey,Authorization:`Bearer ${supabaseKey}`},cache:'no-store'});
+  if(!response.ok){statusEl.textContent='Impossible de charger';return}
+  const rows=await response.json();inscriptions=rows[0]?.inscriptions||{};confirmed=Array.isArray(inscriptions.__confirmedDates)?inscriptions.__confirmedDates:[];
+  statusEl.textContent='Synchronisé';statusEl.className='status saved';render();
+}
+
+function getCount(date){const value=inscriptions[date];return Array.isArray(value)?value.length:0}
+
+function render(){
+  const container=document.getElementById('months');container.innerHTML='';
+  const today=new Date();today.setHours(12,0,0,0);
+  let html='';
+  for(let month=0;month<6;month++){
+    const first=new Date(today.getFullYear(),today.getMonth()+month,1,12);
+    const last=new Date(first.getFullYear(),first.getMonth()+1,0,12);
+    const dates=[];
+    for(let d=new Date(first);d<=last;d.setDate(d.getDate()+1)){
+      if(days.includes(d.getDay())&&d>=today){dates.push(new Date(d))}
+    }
+    if(!dates.length)continue;
+    let rows='';
+    for(const date of dates){
+      const key=dateKey(date);const isConfirmed=confirmed.includes(key);const count=getCount(key);
+      rows+=`<div class="date-row ${isConfirmed?'confirmed':''}" data-date="${key}"><div><span class="date-text">${date.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})}</span><span class="date-count">${count}/40 inscrits</span></div><button class="toggle" type="button">${isConfirmed?'Confirmée':'Marquer'}</button></div>`;
+    }
+    html+=`<section class="month"><h3>${first.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</h3><div class="dates">${rows}</div></section>`;
+  }
+  container.innerHTML=html;
+  container.querySelectorAll('.toggle').forEach(button=>button.addEventListener('click',async()=>toggle(button.closest('.date-row').dataset.date)));
+}
+
+async function toggle(date){
+  if(confirmed.includes(date)){confirmed=confirmed.filter(v=>v!==date)}else{confirmed=[...confirmed,date].sort()}
+  inscriptions.__confirmedDates=confirmed;
+  statusEl.textContent='Sauvegarde…';statusEl.className='status';
+  const response=await fetch(`${supabaseUrl}/rest/v1/padel_state?id=eq.main`,{method:'PATCH',headers:{apikey:supabaseKey,Authorization:`Bearer ${supabaseKey}`,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({inscriptions})});
+  if(!response.ok){statusEl.textContent='Échec de la sauvegarde';return}
+  statusEl.textContent='Sauvegardé';statusEl.className='status saved';render();
+}
+
+load();setInterval(load,30000);
+</script>
+</body>
+</html>
