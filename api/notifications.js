@@ -4,7 +4,9 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
 
   const supabaseUrl = process.env.SUPABASE_URL || 'https://yqndquwmjwblbeeeecbh.supabase.co';
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || 'sb_publishable_sGji7THU1QOmIulMn_n6sQ_mcNpOOO1';
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY && !/[^\x00-\x7F]/.test(process.env.SUPABASE_SERVICE_ROLE_KEY)
+    ? process.env.SUPABASE_SERVICE_ROLE_KEY
+    : 'sb_publishable_sGji7THU1QOmIulMn_n6sQ_mcNpOOO1';
   const adminPhone = process.env.ADMIN_PHONE || '0695736708';
 
   try {
