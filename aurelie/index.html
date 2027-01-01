@@ -47,6 +47,7 @@ function render(){
   let html='';
   for(let month=0;month<6;month++){
     const first=new Date(today.getFullYear(),today.getMonth()+month,1,12);
+    if(first.getFullYear()>2027||(first.getFullYear()===2027&&first.getMonth()>2))break;
     const last=new Date(first.getFullYear(),first.getMonth()+1,0,12);
     const dates=[];
     for(let d=new Date(first);d<=last;d.setDate(d.getDate()+1)){
