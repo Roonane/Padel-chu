@@ -48,6 +48,10 @@
     @media(max-width:540px){.back{left:16px;top:14px}.hero{padding:68px 20px 38px}.hero h1{font-size:58px}.hero-bottom{flex-wrap:wrap}.layout{padding-inline:14px}.month{padding-inline:12px;border-radius:18px}.legend{gap:10px;font-size:12px}}
     .form{display:flex;width:100%;grid-column:1/-1}.form input{width:100%;flex:1 1 auto;min-width:0}.form button{flex:0 0 auto}
     @media(max-width:540px){.form{display:grid;grid-template-columns:1fr}.form input{width:100%;grid-column:1/-1}.form button{width:100%;grid-column:1/-1}}
+    .week{width:100%}
+    .detail{grid-column:1/-1;width:100%;max-width:none}
+    .form{width:100%;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto}.form input{width:100%;min-width:0;box-sizing:border-box}.form button{width:auto}
+    @media(max-width:540px){.detail{width:100%}.form{display:grid;grid-template-columns:1fr}.form input,.form button{width:100%;grid-column:1/-1}}
 </style>
 </head>
 <body>
