@@ -1,4 +1,8 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    {"source":"/aurelie","destination":"/aurelie/index.html"},
+    {"source":"/inscription","destination":"/inscription/index.html"}
+  ]
 }
